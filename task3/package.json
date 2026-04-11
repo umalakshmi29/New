@@ -1,0 +1,36 @@
+{
+  "name": "task3",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@cap-js/hana": "^2.7.0",
+    "@sap-cloud-sdk/connectivity": "^4",
+    "@sap-cloud-sdk/http-client": "^4",
+    "@sap-cloud-sdk/resilience": "^4",
+    "@sap/cds": "^9",
+    "express": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "cds": {
+    "requires": {
+      "API_SALES_CONTRACT_SRV": {
+        "kind": "odata-v2",
+        "model": "srv/external/API_SALES_CONTRACT_SRV",
+        "[sandbox]": {
+          "credentials": {
+            "url": "https://sandbox.api.sap.com/s4hanacloud/sap/opu/odata/sap/API_SALES_CONTRACT_SRV",
+            "headers": {
+              "APIKey": "9vov21r8xxI2yEjgbriSy4Zd39cC7mbo"
+            }
+          }
+        }
+      }
+    }
+  }
+}
