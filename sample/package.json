@@ -5,10 +5,12 @@
   "dependencies": {
     "@cap-js/hana": "^2",
     "@sap/cds": "^9",
+    "@sap/xssec": "^4",
     "express": "^4"
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
     "cds-plugin-ui5": "^0.13.0"
   },
   "scripts": {
@@ -24,6 +26,11 @@
         "de",
         "ta"
       ]
+    },
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa"
+      }
     }
   },
   "workspaces": [

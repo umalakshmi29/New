@@ -1,9 +1,19 @@
 using task from '../db/schema';
 service LocalizationSrv{
-    @odata.draft.enabled
-    entity Book as projection on task.Book actions{
-        action publish();
+    // @odata.draft.enabled
+    entity Book @(restrict: [
+    {
+        grant:'READ',
+        to:'User'
+    },
+    {
+        grant:['READ','CREATE','DELETE','UPDATE'],
+        to:'Admin'
     }
+   ]) as projection on task.Book;
+// actions{
+//         action publish();
+//     }
     entity Author as projection on task.Author;
     entity BookTexts as projection on task.Book.texts;
     function getAllData() returns array of String;
