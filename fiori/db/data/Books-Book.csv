@@ -1,0 +1,8 @@
+ID,title,price,genre,language,date,author_ID,stock,availability,imageUrl,approved
+1,The Silent Forest,499,Fiction,English,2023-06-15,101,25000,12753,https://tse4.mm.bing.net/th/id/OIP.fEtICw63XTZpnyX8io3m2wHaLG?r=0&rs=1&pid=ImgDetMain&o=7&rm=3,false
+2,Quantum Dreams,799,Science,English,2022-11-03,102,10000,3459,https://www.bing.com/th/id/OIP.hAQzoaRbZp_gOoVqi2NpQQAAAA?w=111&h=128&c=8&rs=1&qlt=90&o=6&dpr=1.1&pid=3.1&rm=2,true
+3,Love in Paris,350,Romance,French,2021-02-14,103,8270,765,https://th.bing.com/th/id/OIP.EDG-qNm1GAjT3qAaD-6oXgAAAA?w=195&h=289&c=7&r=0&o=7&dpr=1.1&pid=1.7&rm=3,false
+4,The Last Kingdom,620,History,English,2020-09-21,104,569,453,https://th.bing.com/th/id/R.b8e5eb00e739277604a1c3f656b05b02?rik=LOFUVy1wRKvgwA&riu=http%3a%2f%2fprodimage.images-bn.com%2fpimages%2f9780060887186_p0_v4_s1200x630.jpg&ehk=r0OBouWvCz2KRMkJ4%2f5eB%2b8q7E%2f0SblkyKxUEEtxItA%3d&risl=&pid=ImgRaw&r=0
+5,Mystic River,450,Thriller,English,2019-07-30,105,98765,2863,https://m.media-amazon.com/images/I/61JkGkpF8-L.jpg
+6,Journey to Mars,880,Science Fiction,English,2024-01-10,102,567,46,https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1571350441i/48496345.jpg
+7,Ancient Temples,540,Travel,English,2018-05-18,106,6790,736,https://m.media-amazon.com/images/I/71Dl6Ghb-xL._SL1076_.jpg

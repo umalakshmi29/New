@@ -11,7 +11,7 @@ entity Book{
 
 
 entity Author{
-    key ID:String;
+    key ID: String;
     name:String;
     book: Association to Book;
 }

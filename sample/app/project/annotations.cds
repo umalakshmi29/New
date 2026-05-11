@@ -1,6 +1,12 @@
 using LocalizationSrv as service from '../../srv/service';
 
 annotate service.Book with @(
+    UI.HeaderInfo: {
+        TypeName:'Book',
+        TypeNamePlural:'Books'
+
+});
+annotate service.Book with @(
     UI.FieldGroup #GeneratedGroup: {
         $Type: 'UI.FieldGroupType',
         Data : [
