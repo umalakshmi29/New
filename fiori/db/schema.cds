@@ -2,7 +2,7 @@ namespace Books;
 entity Book {
     key ID: String;
     title: String;
-    price: Decimal(3,2);
+    price: Decimal(5,2);
     genre: String;
     language: String;
     date: Timestamp @UI.DateTimeStyle: 'medium';
@@ -11,7 +11,7 @@ entity Book {
         UNPUBLISHED;
     } default 'UNPUBLISHED';
     virtual criticality : Integer;
-    rating : Decimal(1,1) default 0;
+    rating : Decimal(2,1) default 0;
     author: Association to Author;
     stock: Integer;
     availability: Integer;
