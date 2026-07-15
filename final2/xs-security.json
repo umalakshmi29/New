@@ -1,0 +1,136 @@
+{
+ "xsappname": "final-security",
+ "tenant-mode": "dedicated",
+ "scopes": [
+  {
+   "name": "$XSAPPNAME.Buyer",
+   "description": "Buyer"
+  },
+  {
+   "name": "$XSAPPNAME.Admin",
+   "description": "Admin"
+  },
+  {
+   "name": "$XSAPPNAME.PR.Read",
+   "description": "PR.Read"
+  },
+  {
+   "name": "$XSAPPNAME.PR.Write",
+   "description": "PR.Write"
+  },
+  {
+   "name": "$XSAPPNAME.PO.Read",
+   "description": "PO.Read"
+  },
+  {
+   "name": "$XSAPPNAME.PO.Write",
+   "description": "PO.Write"
+  },
+  {
+   "name": "$XSAPPNAME.PO.Approve",
+   "description": "PO.Approve"
+  },
+  {
+   "name": "$XSAPPNAME.Admin.All",
+   "description": "Admin.All"
+  },
+  {
+   "name": "$XSAPPNAME.PR.Approve",
+   "description": "PR.Approve"
+  },
+  {
+   "name": "$XSAPPNAME.GR.Create",
+   "description": "GR.Create"
+  }
+ ],
+ "attributes": [],
+ "role-templates": [
+  {
+   "name": "Buyer",
+   "description": "generated",
+   "scope-references": [
+    "$XSAPPNAME.Buyer"
+   ],
+   "attribute-references": []
+  },
+  {
+   "name": "Admin",
+   "description": "generated",
+   "scope-references": [
+    "$XSAPPNAME.Admin"
+   ],
+   "attribute-references": []
+  },
+  {
+   "name": "PR.Read",
+   "description": "generated",
+   "scope-references": [
+    "$XSAPPNAME.PR.Read"
+   ],
+   "attribute-references": []
+  },
+  {
+   "name": "PR.Write",
+   "description": "generated",
+   "scope-references": [
+    "$XSAPPNAME.PR.Write"
+   ],
+   "attribute-references": []
+  },
+  {
+   "name": "PO.Read",
+   "description": "generated",
+   "scope-references": [
+    "$XSAPPNAME.PO.Read"
+   ],
+   "attribute-references": []
+  },
+  {
+   "name": "PO.Write",
+   "description": "generated",
+   "scope-references": [
+    "$XSAPPNAME.PO.Write"
+   ],
+   "attribute-references": []
+  },
+  {
+   "name": "PO.Approve",
+   "description": "generated",
+   "scope-references": [
+    "$XSAPPNAME.PO.Approve"
+   ],
+   "attribute-references": []
+  },
+  {
+   "name": "Admin.All",
+   "description": "generated",
+   "scope-references": [
+    "$XSAPPNAME.Admin.All"
+   ],
+   "attribute-references": []
+  },
+  {
+   "name": "PR.Approve",
+   "description": "generated",
+   "scope-references": [
+    "$XSAPPNAME.PR.Approve"
+   ],
+   "attribute-references": []
+  },
+  {
+   "name": "GR.Create",
+   "description": "generated",
+   "scope-references": [
+    "$XSAPPNAME.GR.Create"
+   ],
+   "attribute-references": []
+  }
+ ],
+ "oauth2-configuration": {
+  "redirect-uris": [
+   "http://localhost:5000/**",
+   "https://*.cfapps.us10.hana.ondemand.com/**",
+   "https://*.applicationstudio.cloud.sap/**"
+  ]
+ }
+}

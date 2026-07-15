@@ -1,0 +1,9 @@
+ID,vendor_ID,product,requester_ID,department,itemDescription,quantity,estimatedUnitCost,approvalBy_ID,status,poRef_ID,gR_ID
+PR001,V001,Laptop,E001,IT,Dell Latitude Laptop,10,65000,E008,Approved,PO001,GR001
+PR002,V002,Office Chair,E004,Admin,Ergonomic Chair,20,8500,E001,Submitted,PO002,GR002
+PR003,V003,Printer,E002,Finance,HP LaserJet Printer,5,22000,E008,Draft,PO003,GR003
+PR004,V004,Projector,E005,Operations,Epson Projector,3,45000,E001,Approved,PO004,GR004
+PR005,V005,Network Cable,E006,IT,Cat6 Ethernet Cable,100,350,E008,Rejected,PO005,GR005
+PR006,V006,Desktop,E003,Warehouse,HP Desktop System,8,55000,E001,Approved,PO006,GR006
+PR007,V007,UPS,E007,Logistics,APC UPS Battery Backup,12,12000,E008,Submitted,PO007,GR007
+PR008,V008,Whiteboard,E004,Admin,Magnetic Whiteboard,6,4000,E001,Draft,PO008,GR008

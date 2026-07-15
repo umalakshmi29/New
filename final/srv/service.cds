@@ -1,36 +1,92 @@
 using {vendorManagement as v} from '../db/schema';
-service ProcurementService{
-    entity Vendor as projection on v.Vendor;
+
+service ProcurementService {
+    entity Vendor  @(restrict:[
+        {
+            grant : ['READ'],
+            to : ['authenticated-user']
+        },
+        {
+            grant:['CREATE','UPDATE','DELETE'],
+            to: ['Buyer','Admin']
+        }
+    ])      as projection on v.Vendor;
+
     @odata.draft.enabled
     @cds.redirection.target
-    entity ReqPurchaseRequisition as projection on v.PurchaseRequisition actions{
-        action SubmitPR() returns String;
-        action CreatePO(vendor_ID:UUID);
+    action CreatePO(po_ID: String, pr_ID: String);
 
-    };
-    entity PRLineItems as projection on v.PRLineItems;
-    entity PurchaseOrder as projection on v.PurchaseOrder actions{
-        action ApprovePO();
-        action RejectPO(reason:String);
-    };
-    entity POLineItems as projection on v.POLineItems; 
-    
-   entity Employee as projection on v.Employee;
+    entity ReqPurchaseRequisition @(restrict: [
+        {
+            grant: ['READ'],
+            to   : ['PR.Read']
+        },
+
+        {
+            grant: [
+                'CREATE',
+                'UPDATE'
+            ],
+            to   : ['PR.Write']
+        },
+        {
+            grant :['CREATE','READ','UPDATE','DELETE'],
+            to : ['Admin']
+        }
+
+    ])                   as projection on v.PurchaseRequisition
+        actions {
+            action SubmitPR();
+        };
+
+    entity PRLineItems   as projection on v.PRLineItems;
+    entity PurchaseOrder @(restrict:[
+        {
+            grant : ['READ'],
+            to: [PO.Read]
+        },
+        {
+            grant : ['CREATE','UPDATE'],
+            to :[PO.Write]
+        }
+    ])as projection on v.PurchaseOrder;
+    entity POLineItems   as projection on v.POLineItems;
+
+    entity GoodsReceipts as projection on v.GoodsReceipts;
+    action ConfirmReceipt(ID: String, receivedQty: Integer);
+    entity Employee      as projection on v.Employee;
 }
 
-service ReceiptService{
-    @odata.draft.enabled
+service ReceiptService {
+    entity Vendor                 as projection on v.Vendor;
+
     @cds.redirection.target
-    entity AprPurchaseRequisition as projection on v.PurchaseRequisition actions {
-        action ApprovePR();
-    }
-    entity GoodsReceipts as projection on v.GoodsReceipts actions{
-       action ConfirmReceipt(ID:UUID, receivedQty:Integer);
-    };
+    @odata.draft.enabled
+    entity AprPurchaseRequisition  @(restrict: [{
+                grant: 'EXECUTE',
+                to   : ['PR.Approve', 'Admin.All']
+            }]) as projection on v.PurchaseRequisition
+        actions {
+            action ApprovePR();
+        };
+    @(restrict:[
+        {
+        grant:'EXECUTE',
+        to : ['PO.Approve','Admin.All']
+       }
+    ])
+    action  ApprovePO(ID: String); 
+    action   RejectPO(ID: String, reason: String);
+    entity PurchaseOrder          as projection on v.PurchaseOrder;
+    entity GoodsReceipts @(restrict:[{
+        grant:'CREATE',
+        to:['GR.Create']
+    }])       as projection on v.GoodsReceipts;
+    action   ConfirmReceipt(ID: UUID, receivedQty: Integer);
 
-    function getPendingDeliveries() returns Integer; 
-    entity LineReceipt as projection on v.LineReceipt;
+    entity Employee               as projection on v.Employee;
+    function getPendingDeliveries() returns Integer;
+    entity LineReceipt            as projection on v.LineReceipt;
 
 
-    // action SubmitPR();
 }

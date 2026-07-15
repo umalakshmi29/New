@@ -1,5 +1,38 @@
 using ProcurementService as service from '../../srv/service';
 
+annotate service.GoodsReceipts with @(
+    UI.FieldGroup #goods: {
+    $Type: 'UI.FieldGroupType',
+    Data : [
+        {
+            $Type: 'UI.DataField',
+            Label: 'Received Quantity',
+            Value: receivedQty,
+        },
+        {
+            $Type: 'UI.DataField',
+            Label: 'Received Date',
+            Value: receiptDate
+        },
+        {
+            $Type: 'UI.DataField',
+            Label: 'Unit Price',
+            Value: unitPrice
+        },
+        {
+            $Type: 'UI.DataField',
+            Label: 'Total Cost',
+            Value: totalCost
+        },
+        {
+            $Type:'UI.DataFieldForAction',
+            Label : 'Confirm',
+            Action: 'ProcurementService.EntityContainer/ConfirmReceipt',
+            
+        }
+    ]
+}
+);
 annotate service.Employee with @(UI.FieldGroup #emp: {
     $Type: 'UI.FieldGroupType',
     Data : [
@@ -52,75 +85,81 @@ annotate service.PurchaseOrder with @(
                 Label : 'Total Value',
                 Value : totalValue
             },
+                        {
+                $Type:'UI.DataField',
+                Label:'Delivery Quantity',
+                Value: lineItems.deliveryQty
+            },
+            {
+                $Type:'UI.DataFieldForAction',
+                Label:'Create',
+                Action:'ProcurementService.EntityContainer/CreatePO',
+            },
+            
         ]
     },
-    UI.DataPoint #rate: {
-        Visualization: #Rating,
-        Value        : rate
-    }
 );
 
-// annotate service.Vendor with @(
-//      UI.FieldGroup #vendor : {
-//           $Type : 'UI.FieldGroupType',
-//         Data : [
-//             {
-//                 $Type : 'UI.DataField',
-//                 Label : 'Vendor ID',
-//                 Value : vendorCode,
-//             },
-//               {
-//                  $Type : 'UI.DataField',
-//                  Label :'Name',
-//                  Value : name
-//             },
-//             {
-//                  $Type : 'UI.DataField',
-//                  Label :'Category',
-//                  Value : category
-//             },
-//             {
-//                  $Type : 'UI.DataField',
-//                  Label :'E-mail',
-//                  Value :email
-//             },
-//             {
-//                 $Type: 'UI.DataFieldForAnnotation',
-//                 Label:'Rating',
-//                 Target:'@UI.DataPoint#rate',
-//                 Value:rate
-//             },
-//          {
-//             $Type:'UI.DataField',
-//             Label:'Status',
-//             Value:status
+annotate service.Vendor with @(
+    UI.FieldGroup #vendor: {
+        $Type: 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type: 'UI.DataField',
+                Label: 'Vendor ID',
+                Value: vendorCode,
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Name',
+                Value: name
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Category',
+                Value: category
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'E-mail',
+                Value: email
+            },
+            {
+                $Type : 'UI.DataFieldForAnnotation',
+                Label : 'Rating',
+                Target: '@UI.DataPoint#rate',
+                // Value : rating
+            },
+            {
+                $Type: 'UI.DataField',
+                Label: 'Status',
+                Value: Status
 
-//          }
+            }
+        ]
+    },
+    UI.DataPoint #rate   : {
+        Visualization: #Rating,
+        Value        : rating
+    }
 
 
-//         ]},
-//      UI.DataPoint #rate : {
-//          Visualization:#Rating,
-//          Value: rate
-//      }
-
-
-// );
+);
 
 annotate service.ReqPurchaseRequisition with @(
     UI.FieldGroup #GeneratedGroup: {
-        $Type                         : 'UI.FieldGroupType',
+        $Type      : 'UI.FieldGroupType',
         Data                          : [
             {
                 $Type: 'UI.DataField',
                 Label: 'ID',
                 Value: ID,
             },
-            // {
-            //     $Type : 'UI.DataField',
-            //     Label : 'Product',
-            //     Value : product,
-            // },
+            {
+                $Type : 'UI.DataField',
+                Label : 'Product',
+                Value : product,
+            },
             {
                 $Type: 'UI.DataField',
                 Label: 'Quantity',
@@ -145,30 +184,10 @@ annotate service.ReqPurchaseRequisition with @(
                 $Type : 'UI.DataFieldForAction',
                 Label : 'Submit',
                 Action: 'ProcurementService.SubmitPR',
+                // Criticality: criticality
             }
         ],
-        UI.FieldGroup #GeneratedGroup1: {
-            $Type: 'UI.FieldGroupType',
-            Data : [
 
-                {
-                    $Type: 'UI.DataField',
-                    Label: 'Employee Name',
-                    Value: name
-                },
-                {
-                    $Type: 'UI.DataField',
-                    Label: 'Employee Name',
-                    Value: name
-                },
-                {
-                    $Type: 'UI.DataField',
-                    Label: 'Employee Name',
-                    Value: name
-                }
-
-            ]
-        }
 
     },
     UI.Facets                    : [
@@ -182,20 +201,27 @@ annotate service.ReqPurchaseRequisition with @(
             $Type : 'UI.ReferenceFacet',
             ID    : 'GeneratedFacet3',
             Label : 'Approver Information',
-            Target: 'requester/@UI.FieldGroup#emp',
+            Target: 'approvalBy/@UI.FieldGroup#emp',
         },
         {
             $Type : 'UI.ReferenceFacet',
+            ID    : 'GeneratedFacet4',
+            Label : 'Vendor Information',
+            Target: 'vendor/@UI.FieldGroup#vendor'
+        },
+         {
+            $Type : 'UI.ReferenceFacet',
+            ID:'GG3',
             Label : 'Purchase Order',
-            Target: 'poRef/@UI.LineItem'
+            Target: 'poRef/@UI.FieldGroup#po'
+        },
+               {
+            $Type : 'UI.ReferenceFacet',
+            ID    : 'GeneratedFacet5',
+            Label : 'Goods Information',
+            Target: 'gR/@UI.FieldGroup#goods'
         }
-        // {
-        //     $Type : 'UI.ReferenceFacet',
-        //     ID : 'GeneratedFacet2',
-        //     Label : 'Product Information',
-        //     Target : '@UI.FieldGroup#GeneratedGroup1',
-        // },
-        ,
+
     ],
     UI.LineItem                  : [
         {
@@ -206,7 +232,7 @@ annotate service.ReqPurchaseRequisition with @(
         {
             $Type: 'UI.DataField',
             Label: 'Department',
-            Value: epartment,
+            Value: department,
         },
         {
             $Type: 'UI.DataField',

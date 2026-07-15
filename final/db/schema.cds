@@ -1,8 +1,9 @@
 namespace vendorManagement;
+
 using {managed} from '@sap/cds/common';
 
 entity Vendor : managed {
-    key ID           : UUID;
+    key ID           : String;
         vendorCode   : String;
         name         : String;
         category     : String;
@@ -17,45 +18,47 @@ entity Vendor : managed {
 }
 
 entity PurchaseRequisition : managed {
-    key ID                : UUID;
-        product: String;
-        requester         : Association to Employee;
-        department        : String;
-        itemDescription   : String;
-        quantity          : Integer;
-        estimatedUnitCost : Decimal;
-        approvalBy        : Association to Employee;
-        status            : String enum {
+    key ID                  : String;
+        vendor              : Association to Vendor;
+        product             : String;
+        requester           : Association to Employee;
+        department          : String;
+        itemDescription     : String;
+        quantity            : Integer;
+        estimatedUnitCost   : Decimal;
+        approvalBy          : Association to Employee;
+        status              : String enum {
             Draft;
             Submitted;
             Approved;
             Rejected;
         } default 'Draft';
-        lineItem          : Composition of one PRLineItems
-                                on lineItem.pr = $self;
-        poRef: Association to PurchaseOrder;
+        // virtual criticality : Integer;
+        lineItem            : Composition of one PRLineItems
+                                  on lineItem.pr = $self;
+        poRef               : Association to PurchaseOrder;
+        gR                  : Association to GoodsReceipts;
 }
 
 entity PRLineItems {
-    key ID          : UUID;
+    key ID          : String;
         pr          : Association to PurchaseRequisition;
         description : String;
         totalValue  : Decimal;
 }
 
 entity PurchaseOrder : managed {
-    key ID           : UUID;
+    key ID           : String;
         vendor       : Association to Vendor;
         prReference  : Association to PurchaseRequisition;
         lineItems    : Composition of one POLineItems
                            on lineItems.purchaseOrder = $self;
         status       : String enum {
             Approved;
-            Cancelled;
-            Sent;
-            Delivered;
-            Created;
-        }
+            Rejected;
+    Delivered;
+    Created;
+    };
         totalValue   : Decimal;
         approvalBy   : Association to Employee;
         deliveryDate : Date default current_date;
@@ -63,7 +66,7 @@ entity PurchaseOrder : managed {
 }
 
 entity POLineItems {
-    key ID            : UUID;
+    key ID            : String;
         purchaseOrder : Association to PurchaseOrder;
         description   : String;
         quantity      : Integer;
@@ -73,7 +76,7 @@ entity POLineItems {
 }
 
 entity GoodsReceipts {
-    key ID            : UUID;
+    key ID            : String;
         purchaseOrder : Association to PurchaseOrder;
         receivedBy    : Association to Employee;
         receiptDate   : Date;
@@ -83,7 +86,7 @@ entity GoodsReceipts {
             Pending;
             Partial;
             Completed;
-        }
+        };
         receivedQty   : Integer;
         unitPrice     : Decimal;
         totalCost     : Decimal = receivedQty * unitPrice;
@@ -91,7 +94,7 @@ entity GoodsReceipts {
 }
 
 entity Employee {
-    key ID          : UUID;
+    key ID          : String;
         empNo       : String;
         name        : String;
         department  : String;
@@ -99,7 +102,7 @@ entity Employee {
 }
 
 entity LineReceipt {
-    key ID           : UUID;
+    key ID           : String;
         orderQty     : Integer;
         receivedQty  : Integer;
         item         : String;

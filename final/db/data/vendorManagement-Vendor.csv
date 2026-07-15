@@ -1,0 +1,9 @@
+ID,vendorCode,name,category,email,paymentTerms,rating,Status
+V001,VEN001,TechNova Solutions,Electronics,technova@gmail.com,Net30,4.5,Active
+V002,VEN002,OfficeMart Pvt Ltd,Furniture,officemart@gmail.com,Net45,4.2,Active
+V003,VEN003,BuildMax Industries,Construction,buildmax@gmail.com,Net60,3.8,Inactive
+V004,VEN004,Global Stationers,Stationery,globalstationers@gmail.com,Advance,4.9,Active
+V005,VEN005,Prime Logistics,Transport,primelogistics@gmail.com,Net30,3.5,Blocked
+V006,VEN006,Secure IT Systems,Software,secureit@gmail.com,Net15,4.7,Active
+V007,VEN007,Industrial Equipments Ltd,Manufacturing,indequip@gmail.com,Net60,4.0,Active
+V008,VEN008,Smart Office Supplies,Office Supplies,smartoffice@gmail.com,Net45,4.3,Active

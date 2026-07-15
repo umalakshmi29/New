@@ -1,0 +1,223 @@
+_schema-version: 3.3.0
+ID: final
+version: 1.0.0
+description: "A simple CAP project."
+parameters:
+  enable-parallel-deployments: true
+  deploy_mode: html5-repo
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production
+modules:
+  - name: final-srv
+    type: nodejs
+    path: gen/srv
+    parameters:
+      instances: 1
+      buildpack: nodejs_buildpack
+    build-parameters:
+      builder: npm-ci
+    provides:
+      - name: srv-api # required by consumers of CAP services (e.g. approuter)
+        properties:
+          srv-url: ${default-url}
+    requires:
+      - name: final-db
+      - name: final-destination
+      - name: final-auth
+
+  - name: final-db-deployer
+    type: hdb
+    path: gen/db
+    parameters:
+      buildpack: nodejs_buildpack
+    requires:
+      - name: final-db
+  - name: final
+    type: approuter.nodejs
+    path: app/router
+    parameters:
+      keep-existing-routes: true
+      disk-quota: 256M
+      memory: 256M
+    requires:
+      - name: srv-api
+        group: destinations
+        properties:
+          name: srv-api # must be used in xs-app.json as well
+          url: ~{srv-url}
+          forwardAuthToken: true
+      - name: final-html5-runtime
+      - name: final-auth
+      - name: final-destination
+    provides:
+      - name: app-api
+        properties:
+          app-protocol: ${protocol}
+          app-uri: ${default-uri}
+
+  - name: final-app-deployer
+    type: com.sap.application.content
+    path: gen
+    build-parameters:
+      build-result: app/
+      requires:
+        - name: finalapprover
+          artifacts:
+            - approver.zip
+          target-path: app/
+        - name: finalrequester
+          artifacts:
+            - requester.zip
+          target-path: app/
+    requires:
+      - name: srv-api
+      - name: final-html5-repo-host
+        parameters:
+          content-target: true
+          config:
+            HTML5Runtime_enabled: true
+      - name: final-auth
+    parameters:
+      config:
+        destinations:
+          - Name: srv-api
+            URL: ~{srv-api/srv-url}
+            Authentication: NoAuthentication
+            Type: HTTP
+            ProxyType: Internet
+            HTML5.ForwardAuthToken: true
+            HTML5.DynamicDestination: true
+
+  - name: finalapprover
+    type: html5
+    path: app/approver
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm ci
+        - npm run build
+      supported-platforms:
+        []
+  - name: finalrequester
+    type: html5
+    path: app/requester
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm ci
+        - npm run build
+      supported-platforms:
+        []
+
+  - name: final-destinations
+    type: com.sap.application.content
+    requires:
+      - name: final-html5-repo-host
+        parameters:
+          service-key:
+            name: final-html5-repo-host-key
+      - name: srv-api
+      - name: final-destination
+        parameters:
+          content-target: true
+      - name: final-auth
+        parameters:
+          service-key:
+            name: final-auth-key
+    build-parameters:
+      no-source: true
+    parameters:
+      content:
+        instance:
+          existing_destinations_policy: update
+          destinations:
+            - Name: final-html5-repository
+              ServiceInstanceName: final-html5-repo-host
+              ServiceKeyName: final-html5-repo-host-key
+              sap.cloud.service: final.service
+            - Name: final-auth
+              Authentication: OAuth2UserTokenExchange
+              ServiceInstanceName: final-auth
+              ServiceKeyName: final-auth-key
+              sap.cloud.service: final.service
+
+resources:
+  - name: final-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      service: hana
+      service-plan: hdi-shared
+  - name: final-destination
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: destination
+      service-plan: lite
+    requires:
+      - name: srv-api
+
+  - name: final-html5-repo-host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
+  - name: final-html5-runtime
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-runtime
+  - name: final-auth
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: xsuaa
+      service-plan: application
+      path: ./xs-security.json
+      config:
+        xsappname: final-${org}-${space}
+        tenant-mode: dedicated
+        oauth2-configuration:
+          credential-types:
+            - "binding-secret"
+            - "x509"
+          redirect-uris:
+            - https://*~{app-api/app-uri}/**
+        role-collections:
+          - name: 'Buyer (final ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.Buyer'
+          - name: 'Admin (final ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.Admin'
+          - name: 'PR.Read (final ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.PR.Read'
+          - name: 'PR.Write (final ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.PR.Write'
+          - name: 'PO.Approve (final ${org}-${space})'
+            description: 'generated'
+            role-template-references:cf
+              - '$XSAPPNAME.PO.Approve'
+          - name: 'Admin.All (final ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.Admin.All'
+          - name: 'PR.Approve (final ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.PR.Approve'
+          - name: 'GR.Create (final ${org}-${space})'
+            description: 'generated'
+            role-template-references:
+              - '$XSAPPNAME.GR.Create'
+    requires:
+      - name: app-api

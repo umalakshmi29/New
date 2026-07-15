@@ -8,6 +8,7 @@
   },
   "devDependencies": {
     "@cap-js/sqlite": "^2.4",
+    "@sap/cds-dk": "^9",
     "cds-plugin-ui5": "^0.13.0"
   },
   "scripts": {
@@ -16,7 +17,8 @@
     "watch-approver": "cds watch --open apr.approver/index.html?sap-ui-xx-viewCache=false --livereload false",
     "watch-request": "cds watch --open request/index.html?sap-ui-xx-viewCache=false --livereload false",
     "watch-employee": "cds watch --open emp.employee/index.html?sap-ui-xx-viewCache=false --livereload false",
-    "watch-manager": "cds watch --open mg.manager/index.html?sap-ui-xx-viewCache=false --livereload false"
+    "watch-manager": "cds watch --open mg.manager/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "watch-manager1": "cds watch --open mg.manager1/index.html?sap-ui-xx-viewCache=false --livereload false"
   },
   "private": true,
   "workspaces": [
@@ -32,13 +34,17 @@
     "app/employee",
     "app/manager",
     "app/requester",
-    "app/approver"
+    "app/approver",
+    "app/manager1"
   ],
   "cds": {
     "requires": {
       "[production]": {
         "auth": "xsuaa"
-      }
+      },
+      "destinations": true,
+      "html5-repo": true,
+      "workzone": true
     }
   }
 }

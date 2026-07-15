@@ -1,7 +1,9 @@
 const cds = require('@sap/cds');
-const { SELECT, UPDATE, UPSERT, INSERT } = require('@sap/cds/lib/ql/cds-ql');
-const { v4: uuid } = require('uuid');
 module.exports = cds.service.impl(async function () {
+  this.before('*',(req)=>{
+    console.log(req.user.id);
+    console.log(req.user.roles)
+  })
   this.on('SubmitPR', 'ReqPurchaseRequisition', async (req) => {
     const { ID } = req.params[0];
     const pr = await SELECT.one.from('PurchaseRequisition').where({ ID });
@@ -23,35 +25,45 @@ module.exports = cds.service.impl(async function () {
     if (pr.status !== 'Submitted') {
       req.error('Invalid Choice');
     }
-
     await UPDATE('PurchaseRequisition').set({ status: 'Approved' }).where({ ID });
-    return "Successfully Approved";
+    req.notify(`PR Request for the ${ID} Successfully Approved `);
   })
 
-  this.on('CreatePO', async (req) => {
-    const { ID } = req.params[0];
-    const pr = await SELECT.one.from('PurchaseRequisition').where({ ID });
+  this.on('CreatePO',async (req) => {
+    const { po_ID, pr_ID } = req.data;
+    const pr = await SELECT.one.from('PurchaseRequisition').where({ ID:pr_ID });
     console.log(pr);
     if (!pr) {
-      return req.error(400, 'ID not found');
+      return req.error(404, 'Purchase Requisition not found');
+    }
+    //  const po = await SELECT.one.from('PurchaseOrder').where({ ID:po_ID });
+    // console.log(po);
+    if (!po_ID) {
+      return req.error(404, 'Purchase Order not found');
     }
     if (pr.status !== 'Approved') {
-      return req.error('Invalid Entry')
+      return req.error(400, 'PR must be Approved')
     }
-    const { vendor_ID } = req.data;
 
-    const poId = uuid();
-    await INSERT.into('PurchaseOrder').entries({
-      ID: poId,
-      vendor_ID: vendor_ID,
+    // const poId = uuid();
+    await UPSERT.into('PurchaseOrder').entries({
+      ID: po_ID,
+      vendor_ID: pr.vendor_ID,
       prReference_ID: pr.ID,
       status: 'Created',
       totalValue: pr.quantity * pr.estimatedUnitCost
     });
-    return "Successfully Created"
+    await UPDATE('PurchaseRequisition')
+            .set({
+                poRef_ID: po_ID
+            })
+            .where({
+                ID: pr_ID
+            })
+    req.notify("Successfully Created");
   })
   this.before(['CREATE', 'UPDATE'], 'PRLineItems', async (req) => {
-    const { pr_ID } = req.data
+    const { pr_ID } = req.data;
     const pr = await SELECT.one.from('PurchaseRequisition').where({ ID: pr_ID });
     if (!pr) {
       req.error(400, 'ID not Found');
@@ -70,11 +82,14 @@ module.exports = cds.service.impl(async function () {
   // });
 
   this.on('ApprovePO', async (req) => {
-    const { ID } = req.params[0];
+    const {ID} = req.data;
+      if (!ID) {
+        return req.error(400, 'ID is required')
+    }
     const po = await SELECT.one.from('PurchaseOrder').where({ ID });
     console.log(po);
     if (!po) {
-      req.error(400, 'ID not found');
+      req.error(404, 'PO not found');
     }
     if (po.status !== 'Created') {
       req.error("Invalid");
@@ -86,23 +101,23 @@ module.exports = cds.service.impl(async function () {
       req.error('Cannot Accepted')
     }
     await UPDATE('PurchaseOrder').set({ status: 'Approved' }).where({ ID })
-    return "Approved"
+    req.notify("PO Request Approved");
   })
   this.on('RejectPO', async (req) => {
-    const { ID } = req.params[0];
+    const { ID } = req.data;
     const po = await SELECT.one.from('PurchaseOrder').where({ ID });
     if (!po) {
       req.error(400, 'ID not found');
     }
     await UPDATE('PurchaseOrder').set({ status: 'Rejected' }).where({ ID })
+    req.notify("PO Request Rejected");
   })
 
   this.on('ConfirmReceipt', async (req) => { 
-    const { ID } = req.params[0]; 
-    const { receivedQty } = req.data; 
+    const { ID, receivedQty} = req.data; 
     const receipt = await SELECT.one.from('GoodsReceipts').where({ ID }); 
     if (!receipt) { 
-      req.error(400, 'Invalid ID'); 
+      return req.error(400, 'Invalid ID'); 
     } 
     const po = await SELECT.one.from('POLineItems').where({ ID: receipt.poLine_ID }); 
     console.log(po.deliveryQty); 
@@ -111,49 +126,7 @@ module.exports = cds.service.impl(async function () {
     await UPDATE('POLineItems').set({ deliveryQty: po.deliveryQty }).where({ ID: po.ID }); 
     console.log(po.deliveryQty);
    })
-  // this.on('ConfirmReceipt', async (req) => {
-  //   const {ID} = req.params[0];
-  //   // const { poID, receivedQty } = req.data;
-  //   const qty = Number(req.data.receivedQty);
-  //   if (!qty || qty <= 0) {
-  //     return req.error(400, 'Invalid received quantity');
-  //   }
-  //     const receipt = await SELECT.one
-  //       .from('GoodsReceipts')
-  //       .where({ ID });
-
-  //   if (!receipt) {
-  //       return req.error(404, 'Goods Receipt not found');
-  //   }
-  //   const po = await SELECT.one
-  //     .from('POLineItems')
-  //     .where({ID: receipt.poLine_ID });
-  //   if (!po) {
-  //     return req.error(404, 'PO Line not found');
-  //   }
-  //   console.log('Before Delivery Qty:', po.deliveryQty);
-  //   po.deliveryQty =
-  //     Number(po.deliveryQty || 0) + qty;
-  //   if (po.deliveryQty > po.quantity) {
-  //     return req.error(400, 'Received quantity exceeds ordered quantity');
-  //   }
-  //   await UPDATE('POLineItems')
-  //     .set({
-  //       deliveryQty: po.deliveryQty
-  //     })
-  //     .where({ ID: po.ID });
-  //   if (po.deliveryQty >= po.quantity) {
-  //     await UPDATE('PurchaseOrder')
-  //       .set({ status: 'Delivered' })
-  //       .where({ ID:receipt.purchaseOrder_ID});
-  //   }
-  //   console.log('After Delivery Qty:', po.deliveryQty);
-  //   return {
-  //     message: 'Receipt Confirmed',
-  //     deliveryQty: po.deliveryQty
-  //   };
-
-  // })
+ 
   this.before(['CREATE','UPDATE'],'PRLineItems', async(req)=>{
     const {pr_ID} = req.data;
     const pr =await SELECT.one.from('PurchaseRequisition').where({ID:pr_ID});

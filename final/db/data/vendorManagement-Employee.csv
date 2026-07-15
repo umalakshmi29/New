@@ -1,0 +1,9 @@
+ID,empNo,name,department,designation
+E001,EMP001,Rahul Sharma,Procurement,Manager
+E002,EMP002,Priya Reddy,Finance,Analyst
+E003,EMP003,Amit Kumar,Warehouse,Supervisor
+E004,EMP004,Sneha Rao,Procurement,Executive
+E005,EMP005,Vikram Singh,Operations,Coordinator
+E006,EMP006,Kiran Patel,IT,System Admin
+E007,EMP007,Neha Verma,Logistics,Officer
+E008,EMP008,Arjun Nair,Procurement,Senior Manager

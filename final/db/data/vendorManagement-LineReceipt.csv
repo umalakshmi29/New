@@ -1,0 +1,9 @@
+ID,orderQty,receivedQty,item,damageCount,goodReceipts_ID
+LR001,10,10,Dell Latitude Laptop,0,GR001
+LR002,20,10,Ergonomic Chair,1,GR002
+LR003,5,0,HP LaserJet Printer,0,GR003
+LR004,3,3,Epson Projector,0,GR004
+LR005,100,0,Cat6 Ethernet Cable,0,GR005
+LR006,8,8,HP Desktop System,1,GR006
+LR007,12,6,APC UPS Battery Backup,0,GR007
+LR008,6,6,Magnetic Whiteboard,0,GR008
