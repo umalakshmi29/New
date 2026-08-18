@@ -1,0 +1,226 @@
+<mvc:View
+    controllerName="vm.vehicle.controller.ObjectPage"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+>
+    <Page
+        title="Vehicle Details"
+        showNavButton="true"
+        navButtonPress="onNavBack"
+    >
+        <uxap:ObjectPageLayout
+            id="objectPageLayout"
+            enableLazyLoading="true"
+            upperCaseAnchorBar="false"
+        >
+            <!-- Header Title -->
+            <uxap:headerTitle>
+                <uxap:ObjectPageDynamicHeaderTitle>
+                    <uxap:expandedHeading>
+                        <Title
+                            text="{vehicleNo}"
+                            wrapping="true"
+                        />
+                    </uxap:expandedHeading>
+
+                    <uxap:snappedHeading>
+                        <Title
+                            text="{vehicleNo}"
+                            wrapping="true"
+                        />
+                    </uxap:snappedHeading>
+
+                    <uxap:expandedContent>
+                        <Text text="{brand}" />
+                    </uxap:expandedContent>
+
+                    <uxap:snappedContent>
+                        <Text text="{brand}" />
+                    </uxap:snappedContent>
+
+                    <uxap:snappedTitleOnMobile>
+                        <Title text="{vehicleNo}" />
+                    </uxap:snappedTitleOnMobile>
+
+                    <uxap:actions>
+                        <Button
+                            text="Edit"
+                            type="Emphasized"
+                            press=".onEdit"
+                        />
+                        <Button
+                            text="Save"
+                            press=".onSave"
+                        />
+                        <Button
+                            text="Delete"
+                            type="Transparent"
+                            press=".onDelete"
+                        />
+                    </uxap:actions>
+                </uxap:ObjectPageDynamicHeaderTitle>
+            </uxap:headerTitle>
+
+            <!-- Header Content -->
+            <uxap:headerContent>
+                <FlexBox
+                    wrap="Wrap"
+                    fitContainer="true"
+                >
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Label text="Vehicle Number" />
+
+                        <Text text="{vehicleNo}" />
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Label text="Brand" />
+
+                        <Text text="{brand}" />
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Label text="State" />
+
+                        <Text text="{state}" />
+                    </VBox>
+
+                    <VBox class="sapUiSmallMarginEnd">
+                        <Label text="Status" />
+
+                        <ObjectStatus text="{status}" />
+                    </VBox>
+                </FlexBox>
+            </uxap:headerContent>
+
+            <!-- Object Page Sections -->
+            <uxap:sections>
+                <!-- General Information -->
+                <uxap:ObjectPageSection title="General Information">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection title="Vehicle Information">
+                            <!-- <blocks> -->
+
+                            <f:SimpleForm
+                                editable="false"
+                                xmlns:f="sap.ui.layout.form"
+                            >
+                                <Label text="Vehicle Number" />
+                                <Input
+                                    value="{vehicleNo}"
+                                    id="InputVehicleNo"
+                                    editable="false"
+                                    width="20%"
+                                    class="editField"
+                                />
+
+                                <Label text="Brand" />
+                                <Input 
+                                    value="{brand}"
+                                    id="InputBrand"
+                                    editable="false"
+                                    width="20%"
+                                    class="editField"
+                                />
+
+                                <Label text="State" />
+                                <Input
+                                    value="{state}"
+                                    id="InputState"
+                                    editable="false"
+                                    width="20%"
+                                    class="editField"
+                                />
+
+                                <Label text="Year" />
+                                <Input
+                                    value="{year}"
+                                    id="InputYear"
+                                    editable="false"
+                                    width="20%"
+                                    class="editField"
+                                />
+
+                                <Label text="Mileage" />
+                                <Input 
+                                    value="{mileage}"
+                                    id="InputMileage"
+                                    editable="false"
+                                    width="20%"
+                                    class="editField"
+                                />
+
+                                <Label text="Status" />
+                                <Input
+                                    value="{status}"
+                                    id="InputStatus"
+                                    editable="false"
+                                    width="20%"
+                                    class="editField"
+                                />
+                            </f:SimpleForm>
+
+                            <!-- </blocks> -->
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+
+                <!-- Pricing -->
+                <uxap:ObjectPageSection title="Pricing">
+                    <uxap:subSections>
+                        <uxap:ObjectPageSubSection title="Price Details">
+                            <!-- <blocks> -->
+
+                            <f:SimpleForm
+                                editable="false"
+                                xmlns:f="sap.ui.layout.form"
+                            >
+                                <Label text="Price" />
+                                <Input 
+                                  value ="{price}"
+                                id="InputPrice"
+                                  editable="false"
+                                    width="20%"
+                                    class="editField" />
+
+                                <Label text="Tax" />
+                                <Input value="{tax}" 
+                                       id="InputTax"
+                                       editable="false"
+                                    width="20%"
+                                    class="editField"/>
+
+                                <Label text="New Price" />
+                                <Input value="{newPrice}" 
+                                       id="InputNewPrice"
+                                 editable="false"
+                                    width="20%"
+                                    class="editField"/>
+
+                                <Label text="Register Date" />
+                                <Input value="{registerDate}" 
+                                   id="InputRegister"
+                                      editable="false"
+                                    width="20%"
+                                    class="editField"/>
+                                <!-- <u:FileUploader
+                                    id="fileUploader1"
+                                    name="myFileUpload"
+                                    uploadUrl=""
+                                    tooltip="Upload your file to the local server"
+                                    change="onFileChange"
+                                /> -->
+                            </f:SimpleForm>
+
+                            <!-- </blocks> -->
+                        </uxap:ObjectPageSubSection>
+                    </uxap:subSections>
+                </uxap:ObjectPageSection>
+            </uxap:sections>
+        </uxap:ObjectPageLayout>
+    </Page>
+</mvc:View>

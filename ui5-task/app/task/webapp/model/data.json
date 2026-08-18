@@ -1,0 +1,124 @@
+{
+  "Employee": [
+    {
+      "EmployeeID": "EMP001",
+      "FirstName": "Rahul",
+      "LastName": "Sharma",
+      "FullName": "Rahul Sharma",
+      "Email": "rahul.sharma@example.com",
+      "Phone": "9876543210",
+      "Department": "IT",
+      "Designation": "Software Engineer",
+      "Manager": "Anita Verma",
+      "JoiningDate": "2022-04-15",
+      "Salary": 65000,
+      "Gender": "Male",
+      "Age": 27,
+      "Location": "Chennai",
+      "LeaveCount":10,
+      "Status": "Pending",
+      "leave":{
+        "from":"2026-07-29",
+        "to":"2026-07-29",
+        "Reason":"Sick leave",
+        "Status": "Pending"
+      }
+    },
+    {
+      "EmployeeID": "EMP002",
+      "FirstName": "Priya",
+      "LastName": "Reddy",
+      "FullName": "Priya Reddy",
+      "Email": "priya.reddy@example.com",
+      "Phone": "9123456780",
+      "Department": "HR",
+      "Designation": "HR Executive",
+      "Manager": "Kiran Rao",
+      "JoiningDate": "2021-08-20",
+      "Salary": 55000,
+      "Gender": "Female",
+      "Age": 29,
+      "Location": "Bangalore",
+      "Status": "Pending",
+      "LeaveCount":8,
+      "leave":{
+        "from":"2026-07-29",
+        "to":"2026-07-29",
+        "Reason":"Sick leave",
+        "Status": "Pending"
+      }
+    },
+    {
+      "EmployeeID": "EMP003",
+      "FirstName": "Arjun",
+      "LastName": "Kumar",
+      "FullName": "Arjun Kumar",
+      "Email": "arjun.kumar@example.com",
+      "Phone": "9988776655",
+      "Department": "Finance",
+      "Designation": "Financial Analyst",
+      "Manager": "Suresh Babu",
+      "JoiningDate": "2020-01-10",
+      "Salary": 72000,
+      "Gender": "Male",
+      "Age": 31,
+      "Location": "Hyderabad",
+      "Status": "Pending",
+      "LeaveCount":9,
+      "leave":{
+       "from":"2026-07-31",
+        "to":"2026-08-01",
+        "Reason":"Personal Leave",
+        "Status": "Pending"
+    }
+    },
+    {
+      "EmployeeID": "EMP004",
+      "FirstName": "Sneha",
+      "LastName": "Patel",
+      "FullName": "Sneha Patel",
+      "Email": "sneha.patel@example.com",
+      "Phone": "9001122334",
+      "Department": "Sales",
+      "Designation": "Sales Manager",
+      "Manager": "Ravi Mehta",
+      "JoiningDate": "2019-11-05",
+      "Salary": 85000,
+      "Gender": "Female",
+      "Age": 34,
+      "Location": "Mumbai",
+      "Status": "Pending",
+      "LeaveCount":9,
+      "leave":{
+       "from":"2026-07-31",
+        "to":"2026-08-01",
+        "Reason":"Personal Leave",
+        "Status": "Pending"
+    }
+    },
+    {
+      "EmployeeID": "EMP005",
+      "FirstName": "Vikram",
+      "LastName": "Singh",
+      "FullName": "Vikram Singh",
+      "Email": "vikram.singh@example.com",
+      "Phone": "9012345678",
+      "Department": "Operations",
+      "Designation": "Operations Executive",
+      "Manager": "Neha Kapoor",
+      "JoiningDate": "2023-02-18",
+      "Salary": 48000,
+      "Gender": "Male",
+      "Age": 25,
+      "Location": "Pune",
+      "Status": "Pending",
+      "LeaveCount":10,
+      "leave":{
+       "from":"2026-07-31",
+        "to":"2026-08-01",
+        "Reason":"Personal Leave",
+        "Status": "Pending"
+    }
+    }
+  ]
+}

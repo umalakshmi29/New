@@ -1,0 +1,153 @@
+<mvc:View
+    controllerName="task.controller.ObjectPage"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m"
+>
+    <Page>
+        <customHeader>
+            <Bar>
+                <contentLeft>
+                    <Button
+                        press=".onNavBack"
+                        text="Back"
+                    />
+                </contentLeft>
+
+                <contentRight>
+                    <Button
+                        id="edit"
+                        text="Edit"
+                        press=".onEdit"
+                        type="Emphasized"
+                        class="sapUiSmallMarginEnd"
+                    />
+                    <Button
+                        text="Save"
+                        press=".onSave"
+                        type="Emphasized"
+                    />
+                </contentRight>
+            </Bar>
+        </customHeader>
+
+        <content>
+            <f:SimpleForm editable="false">
+                <f:content>
+                    <core:Title text="Vendor Details" />
+                    <Label text="Vendor Code" />
+                    <Input
+                        value="{vendorCode}"
+                        width="30%"
+                        editable="false"
+                        id="vendorCodeInput"
+                    />
+                    <Label text="Name" />
+                    <Input
+                        value="{name}"
+                        id="nameInput"
+                        width="30%"
+                        editable="false"
+                    />
+                    <Label text="Email ID" />
+                    <Input
+                        value="{email}"
+                        id="emailInput"
+                        width="30%"
+                        editable="false"
+                    />
+                    <Label text="Address" />
+                    <Input
+                        value="{address}"
+                        id="addressInput"
+                        width="30%"
+                        editable="false"
+                    />
+                    <Label text="City" />
+                    <Input
+                        value="{city}"
+                        id="cityInput"
+                        width="30%"
+                        editable="false"
+                    />
+                    <Label text="Phone Number" />
+                    <Input
+                        value="{phoneNo}"
+                        id="phoneInput"
+                        width="30%"
+                        editable="false"
+                    />
+                    <Label text="Payment Terms" />
+                    <Input
+                        value="{paymentTerms}"
+                        id="paymentInput"
+                        width="30%"
+                        editable="false"
+                    />
+                    <Label text="Register Date" />
+                    <DatePicker
+                        value="{registerDate}"
+                        id="registerInput"
+                        width="30%"
+                        valueFormat="yyyy-MM-dd"
+                        displayFormat="dd-MM-yyyy"
+                        editable="false"
+                    />
+                    <Label text="Currency" />
+                    <Input
+                        value="{currency}"
+                        id="currencyInput"
+                        width="30%"
+                        editable="false"
+                    />
+                    <Label text="Status" />
+                    <!-- <Input
+                        value="{status}"
+                        id="statusInput"
+                        editable="false"
+                        width="30%"
+                    /> -->
+                    <ComboBox
+                        id="statusInput"
+                        selectedKey="{status}"
+                        editable="false"
+                        width="30%"
+                    >
+                        <core:Item
+                            key="Active"
+                            text="Active"
+                        />
+                        <core:Item
+                            key="Inactive"
+                            text="Inactive"
+                        />
+                    </ComboBox>
+                    <Label text="Rating" />
+                    <RatingIndicator
+                        value="{rating}"
+                        displayOnly="false"
+                        id="ratingInput"
+                        maxValue="5"
+                        editable="false"
+                    />
+                </f:content>
+            </f:SimpleForm>
+            <!-- <smartForm:SmartForm
+           editTogglable="true"
+        > -->
+            <!-- <smartForm:Group title="Vendor">
+                <smartForm:GroupElement>
+                    <smartField:SmartField value="{vendorCode}" />
+                </smartForm:GroupElement>
+                <smartForm:GroupElement>
+                    <smartField:SmartField value="{name}" />
+                </smartForm:GroupElement>
+                <smartForm:GroupElement>
+                    <smartField:SmartField value="{address}" />
+                </smartForm:GroupElement>
+            </smartForm:Group>
+        </smartForm:SmartForm> -->
+        </content>
+    </Page>
+</mvc:View>

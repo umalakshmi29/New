@@ -1,0 +1,208 @@
+<mvc:View
+    controllerName="vm.vehicle.controller.View"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:s="sap.ui.comp.smartfilterbar"
+    xmlns:f="sap.f"
+    xmlns:l="sap.ui.layout.form"
+    xmlns:u="sap.ui.unified"
+>
+    <Page
+        id="page"
+        showHeader="false"
+    >
+    <content>
+            <HBox
+                width="100%"
+                justifyContent="SpaceBetween"
+                alignItems="Center"
+                class="vehicleHeader">
+ 
+                <HBox alignItems="Center">
+ 
+                    <Avatar
+                        src="sap-icon://car-rental"
+                        class="vehicleHeaderIcon"/>
+ 
+                    <Title
+                        text="Vehicle Order Management"
+                        level="H1"
+                        class="vehicleTitle"/>
+ 
+                </HBox>
+                 <Button
+                    text="Summary"
+                    icon="sap-icon://vertical-bar-chart"
+                    type="Default"
+                    press=".onSummary"
+                    class="summaryButton"/>
+                </HBox>
+                </content>
+        <VBox width="20%">
+            <!-- <Label
+                                text="Upload CSV / Excel"/>
+ 
+                            <u:FileUploader
+                                id="fileUploader"
+                                width="100%"
+                                buttonText="Browse or drop a file"
+                                fileType="csv,xlsx,xls"
+                                sameFilenameAllowed="true"
+                                change=".onFileChange"
+                                tooltip="Upload CSV or Excel file"/> -->
+        </VBox>
+ 
+        <Table
+            id="tb1"
+            growing="true"
+            growingThreshold="10"
+            items="{
+        path:'/Vehicle',
+         parameters: {
+            $$updateGroupId: 'vehicleBatch'
+        },
+        sorter:{
+          path:'vehicleNo'
+          }
+         
+      }"
+            class="sapUiSmallMargin"
+        >
+            <headerToolbar>
+                <OverflowToolbar>
+                    <SearchField
+                        width="30%"
+                        placeholder="Vehicle Number"
+                        search=".onVehicle"
+                    />
+                    <!-- <l:VerticalLayout> -->
+                    <u:FileUploader
+                        id="fileUploader"
+                        name="myFileUpload"
+                        uploadUrl=""
+                        tooltip="Upload your file to the local server"
+                        change="onFileChange"
+                    />
+ 
+                    <!-- </l:VerticalLayout> -->
+                    <ToolbarSpacer />
+                    <Button
+                        text="Add Vehicle"
+                        press=".onAdd"
+                        icon="sap-icon://add"
+                        type="Emphasized"
+                        class="sapUiTinyMarginBegin"
+                    />
+                    <Button
+                        text="Export"
+                        press="onExportExcel"
+                        icon="sap-icon://excel-attachment"
+                        type="Default"
+                        class="SapUiSmallMarginEnd"
+                    />
+                    <Button
+                        text="Edit"
+                        icon="sap-icon://edit"
+                        type="Emphasized"
+                        press=".onEditTable"
+                        class="SapUiSmallMarginEnd"
+                    />
+ 
+                    <Button
+                        id="saveAllButton"
+                        text="Save All"
+                        icon="sap-icon://save"
+                        type="Accept"
+                        press=".onSave"
+                        visible="false"
+                        class="SapUiSmallMarginEnd"
+                    />
+ 
+                    <Button
+                        id="cancelEditButton"
+                        text="Cancel"
+                        icon="sap-icon://undo"
+                        press=".onCancel"
+                        visible="false"
+                        class="SapUiSmallMarginEnd"
+                    />
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column>
+                    <Text text="Vehicle Number" />
+                </Column>
+                <Column>
+                    <Text text="Brand" />
+                </Column>
+                <Column>
+                    <Text text="State" />
+                </Column>
+                <Column>
+                    <Text text="Price" />
+                </Column>
+                <Column>
+                    <Text text="Year" />
+                </Column>
+                <Column>
+                    <Text text="Mileage" />
+                </Column>
+                <Column>
+                    <Text text="Status" />
+                </Column>
+            </columns>
+            <ColumnListItem
+                type="Navigation"
+                press=".onNav"
+            >
+                <cells>
+                    <Input
+                        value="{vehicleNo}"
+                        editable="false"
+                        class="editField"
+                    />
+                    <Input
+                        value="{brand}"
+                        editable="{appView>/editMode}"
+                        class="editField"
+                    />
+                    <Input
+                        value="{state}"
+                        editable="{appView>/editMode}"
+                        class="editField"
+                    />
+                    <Input
+                        value="{newPrice}"
+                        editable="{appView>/editMode}"
+                        class="editField"
+                    />
+                    <Input
+                        value="{year}"
+                        editable="{appView>/editMode}"
+                        class="editField"
+                    />
+                    <Input
+                        value="{mileage}"
+                        editable="{appView>/editMode}"
+                        class="editField"
+                    />
+                    <Input
+                        value="{status}"
+                        editable="{appView>/editMode}"
+                        class="editField"
+                    />
+                </cells>
+            </ColumnListItem>
+        </Table>
+ 
+        <!-- <HBox
+            width="100%"
+            justifyContent="Center"
+            alignItems="Center"
+            class="sapUiMediumMarginTop sapUiLargeMarginBottom"
+        >
+        </HBox> -->
+    </Page>
+</mvc:View>
+ 
+ 

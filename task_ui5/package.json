@@ -1,0 +1,15 @@
+{
+  "name": "task_ui5",
+  "version": "1.0.0",
+  "dependencies": {
+    "@sap/cds": "^9"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@ui5/cli": "^4.0.58"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true
+}

@@ -1,0 +1,20 @@
+{
+  "name": "ui5_task",
+  "version": "1.0.0",
+  "dependencies": {
+    "@sap/cds": "^9"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2.4",
+    "@ui5/cli": "^4.0.57"
+  },
+  "scripts": {
+    "start": "cds-serve"
+  },
+  "private": true,
+  "description": "Welcome to your new CAP project.",
+  "main": "index.js",
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}

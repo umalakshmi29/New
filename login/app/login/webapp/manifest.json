@@ -1,0 +1,108 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "re.login",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.29.0",
+      "toolsId": "ba2c187f-58c9-4a42-b9bc-89b55f29bd9f"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.150.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "re.login.i18n.i18n"
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "re.login.view",
+        "async": true,
+        "viewPath": "re.login.view"
+      },
+      "routes": [
+        {
+          "name": "frontPage",
+          "pattern": "",
+          "target": [
+            "frontPage"
+          ]
+        },
+        {
+          "name":"loginPage",
+          "pattern":"loginPage",
+          "target":["loginPage"]
+
+        }
+      ],
+      "targets": {
+        "frontPage": {
+          "id": "frontPage",
+          "name": "frontPage"
+        },
+      "loginPage":{
+        "id":"loginPage",
+        "name":"loginPage"
+      }
+      }
+    },
+    "rootView": {
+      "viewName": "re.login.view.App",
+      "type": "XML",
+      "id": "app",
+      "async": true
+    }
+  }
+}

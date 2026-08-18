@@ -1,0 +1,62 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "elw.task",
+    "type": "application",
+    "i18n": {
+      "bundleName": "elw.task.i18n.i18n",
+      "supportedLocales": [
+        ""
+      ],
+      "fallbackLocale": ""
+    },
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}"
+
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "dependencies": {
+      "minUI5Version": "1.150.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "elw.task.i18n.i18n"
+        }
+      },
+      "models":{
+        "type":"sap.ui.model.json.JSONModel",
+        "uri":"./model/data.json"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "rootView": {
+      "viewName": "elw.task.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

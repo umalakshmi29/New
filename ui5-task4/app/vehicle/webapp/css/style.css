@@ -1,0 +1,20 @@
+.editField.sapMInputBase,
+.editField.sapMInputBaseReadonly {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.editField .sapMInputBaseContentWrapper {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.editField .sapMInputBaseInner {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}

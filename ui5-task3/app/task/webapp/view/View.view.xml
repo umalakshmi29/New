@@ -1,0 +1,103 @@
+<mvc:View
+    controllerName="task.controller.View"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:l="sap.ui.layout"
+    xmlns:u="sap.ui.unified"
+>
+    <Page
+        id="page"
+        title="Vendor Management"
+    >
+   
+        <Table
+            id='tb1'
+            growing="true"
+            growingThreshold="10"
+            items="{
+			path: '/Vendor',
+			sorter: {
+				path: 'name'
+			}
+		}"
+         class="sapUiSmallMargin"
+        >
+            <headerToolbar>
+                <OverflowToolbar>
+                    <content>
+                     <ToolbarSpacer />
+     <l:VerticalLayout>
+                        <u:FileUploader name="File Upload"
+                                     fileType="csv,xlsx,xls"
+                                     placeholder="Choose a CSV file" 
+                                 	 uploadUrl=""
+                                     change="onFileChange"
+		                            />
+                     
+                        </l:VerticalLayout>
+                        <!-- <ToolbarSpacer /> -->
+                       <Button
+                            text="Excel Export"
+                            press=".onExportExcel"
+                            class="sapUiSmallMarginEnd"
+                        />
+
+                        <Button
+                            text="Add Details"
+                            press=".onDetails"
+                            class="sapUiSmallMarginEnd"
+                        />
+
+                        <SearchField
+                            width="30%"
+                            placeholder="Vendor"
+                            search=".onVendor"
+                        />
+                        <!-- <Title text="Vendor" />
+                        <ToolbarSpacer /> -->
+                    </content>
+                </OverflowToolbar>
+            </headerToolbar>
+            <columns>
+                <Column>
+                    <Text text="Vendor Code" />
+                </Column>
+                <Column>
+                    <Text text="Name" />
+                </Column>
+
+                <Column>
+                    <Text text="Phone Number" />
+                </Column>
+                <Column>
+                    <Text text="Address" />
+                </Column>
+                <Column>
+                    <Text text="Status" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem
+                    type="Navigation"
+                    press=".onPress"
+                >
+                    <cells>
+                        <Text text="{vendorCode}" />
+                        <Text text="{name}" />
+                        <Text text="{phoneNo}" />
+                        <VBox>
+                            <Text text="{address}" />
+                            <Text text="{city}" />
+                        </VBox>
+                        <Text text="{status}" />
+                        <!-- <ObjectStatus
+                            text="{status}"
+                            state="{path: 'status', 
+                                    formatter: '.formatter.statusState'}"
+                        /> -->
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View>

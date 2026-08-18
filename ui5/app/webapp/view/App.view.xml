@@ -1,28 +1,72 @@
 <mvc:View
-   controllerName="ui5.walkthrough.controller.App"
-   xmlns="sap.m"
-   xmlns:mvc="sap.ui.core.mvc"
-     displayBlock="true">
+    controllerName="ui5.walkthrough.controller.App"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true"
+>
     <Shell>
-    <App class="myAppDemoWT">
-      <pages>
-        <Page title="{i18n>homePageTitle}">
-          <content>
-          <Button
-         text="{i18n>showHelloButtonText}"
-         press=".onShowHello"
-         class="myCustomButton"/>
-        <Input
-          value="{/recipient/name}"
-          valueLiveUpdate="true"
-          width="60%"/>
-        <FormattedText 
-        htmlText="Hello {/recipient/name}"
-        class="sapUiSmallMargin sapThemeHighlight-asColor myCustomText"/>
-               </content>
-        </Page>
-      </pages>
-    </App>
+        <App class="myAppDemoWT">
+            <!-- <pages> -->
+                <Page title="{i18n>homePageTitle}">
+                    <Panel
+                        headerText="{i18n>helloPanelTitle}"
+                        class="sapUiResponsiveMargin"
+                    >
+                        <content>
+                            <Button
+                                id="helloDialogButton"
+                                icon="sap-icon://world"
+                                text="{i18n>openDialogButtonText}"
+                                press=".onOpenDialog"
+                                class="sapUiSmallMarginEnd"
+                            />
+                            <Button
+                                text="{i18n>showHelloButtonText}"
+                                press=".onShowHello"
+                                class="myCustomButton"
+                            />
+                            <Input
+                                value="{/recipient/name}"
+                                valueLiveUpdate="true"
+                                width="40%"
+                            />
+                            <FormattedText
+                                htmlText="Hello {/recipient/name}"
+                                class="sapUiSmallMargin sapThemeHighlight-asColor myCustomText"
+                            />
+                        </content>
+                    </Panel>
+                    <content>
+                    <List
+                            headerText="{i18n>invoiceListTitle}"
+                            class="sapUiResponsiveMargin"
+                            width="auto"
+                            items="{invoice>/Invoices}"
+                        >
+                            <items>
+                                <ObjectListItem
+                                 core:require="{
+                                 Currency:'sap/ui/model/type/Currency'
+                                 }"
+                                    title="{invoice>Quantity} x {invoice>ProductName}"
+                                    number="{ 
+                                      parts:[
+                                      'invoice>ExtendedPrice',
+                                      'view>/currency'
+                                      ],
+                                      type:'Currency',
+                                      formatOptions:{
+                                       showMeasure:false
+                                       }
+                                      }"
+                                 numberUnit="{view>/currency}"/>
+                            </items>
+                        </List>
+                        </content>
+                </Page>
+               
+            <!-- </pages> -->
+        </App>
     </Shell>
-
 </mvc:View>

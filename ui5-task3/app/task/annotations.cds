@@ -1,0 +1,1 @@
+using VendorManagement as service from '../../srv/service';

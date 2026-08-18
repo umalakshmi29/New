@@ -1,0 +1,22 @@
+<core:FragmentDefinition 
+    xmlns="sap.m"
+    xlmns:core="sap.ui.core">
+    <BusyDialog 
+      id="BusyDialog"
+      title="Loading"
+      showCancelButton="true"
+      close=".onDialogClose"
+      />
+        <Button
+        text="Approve"
+        type="Accept"
+        icon="sap-icon://accept"
+        press=".onConfirmationMessageBoxPress"
+        class="sapUiTinyMarginEnd" />
+
+     <Button
+        text="Reject"
+        type="Reject"
+        icon="sap-icon://decline"
+        press=".onRejectMessageBoxPress" />
+</core:FragmentDefinition>

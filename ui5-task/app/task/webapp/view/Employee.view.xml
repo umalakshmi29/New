@@ -1,0 +1,86 @@
+<mvc:View
+    controllerName="elw.task.controller.Employee"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Page class="sapUiSmallMargin"
+        id="employeePage"
+        title="Employee Details"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+    >
+        <content>
+            <f:SimpleForm
+                layout="ColumnLayout"
+                columnsL="2"
+               
+            >
+                <f:content>
+                    <!-- <core:Title text="Personal Details" /> -->
+                    <Label text="{i18n>FirstName}" />
+                    <Text text="{employee>FirstName}" />
+                    <Label text="{i18n>LastName}" />
+                    <Text text="{employee>LastName}" />
+                    <Label text="{i18n>Age}" />
+                    <Text text="{employee>Age}" />
+                    <Label text="{i18n>Email}" />
+                    <Text text="{employee>Email}" />
+                <!-- </f:content>
+                <f:content>
+                    <core:Title text="Personal Details" /> -->
+                    <Label text="{i18n>Phone}" />
+                    <Text text="{employee>Phone}" />
+                    <Label text="{i18n>Department}" />
+                    <Text text="{employee>Department}" />
+                    <Label text="{i18n>Salary}" />
+                    <Text text="{employee>Salary}" />                
+                </f:content>
+            </f:SimpleForm>
+        </content>
+        <content>
+            <Table class="sapUiLargeMargin">
+                <columns>
+                    <Column>
+                        <Text text="Leave From" />
+                    </Column>
+                    <Column>
+                        <Text text="Leave To" />
+                    </Column>
+                    <Column>
+                        <Text text="Reason" />
+                    </Column>
+                    <Column>
+                        <Text text="Accept" />
+                    </Column>
+                    <Column>
+                        <Text text="Reject" />
+                    </Column>
+                    <Column>
+                        <Text text="Status" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem>
+                        <cells>
+                            <Text text="{employee>leave/from}" />
+                            <Text text="{employee>leave/to}" />
+                            <Text text="{employee>leave/Reason}" />
+                    
+                            <Button
+                               text="Approve"
+                               press=".onConfirmationMessageBoxPress"
+                    />
+                    <Button
+                        text="Reject"
+                        press=".onRejectMessageBoxPress"
+                    />
+                            <Text text="{employee>leave/Status}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,139 @@
+{
+  "_version": "1.86.0",
+  "sap.app": {
+    "id": "vm.vehicle",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.30.0",
+      "toolsId": "1fefcae1-5f0d-4f6e-9742-da6b5cf0071f"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/vehicle-management/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.151.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "vm.vehicle.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "vm.vehicle.view",
+        "async": true,
+        "viewPath": "vm.vehicle.view"
+      },
+      "routes": [
+        {
+          "name": "RouteView",
+          "pattern": ":?query:",
+          "target": [
+            "TargetView"
+          ]
+        },
+        {
+          "name": "viewPage",
+          "pattern": "",
+          "target": [
+            "viewPage"
+          ]
+        },
+        {
+          "name": "ObjectPage",
+          "pattern": "ObjectPage/{ID}",
+          "target": [
+            "ObjectPage"
+          ]
+        }
+      ],
+      "targets": {
+        "TargetView": {
+          "id": "View",
+          "name": "View"
+        },
+        "viewPage":{
+          "id":"viewPage",
+          "name":"viewPage"
+        },
+        "ObjectPage":{
+          "id":"ObjectPage",
+          "name": "ObjectPage"
+        }
+      }
+    },
+    "rootView": {
+      "viewName": "vm.vehicle.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

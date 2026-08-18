@@ -1,0 +1,48 @@
+<mvc:View
+    controllerName="elw.task.controller.HomePage"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+>
+    <App class="Task">
+        <pages>
+            <Page
+                id="HomePage"
+                title="Employee Search And Leave Approval Workflow"
+            >
+                <List
+                    id="list1"
+                    items="{employee>/Employee}"
+                    class="sapUiSmallMargin"
+                >
+                    <headerToolbar>
+                        <Toolbar>
+                            <ToolbarSpacer />
+                            <SearchField
+                                width="30%"
+                                placeholder="Employee Name"
+                                search=".onFilterEmployee"
+                            />
+                        </Toolbar>
+                    </headerToolbar>
+                    <ObjectListItem
+                        id="ObjList"
+                        icon="sap-icon://employee"
+                        title="{employee>FullName}"
+                   
+                        type="Navigation"
+                        press=".onEmployeeDetails"
+                    >
+                        <!-- <attributes>
+                            <ObjectAttribute
+                                id="first"
+                                text="{employee>Age}"
+                            />
+                        </attributes> -->
+                    </ObjectListItem>
+                </List>
+                <content>
+                </content>
+            </Page>
+        </pages>
+    </App>
+</mvc:View>
